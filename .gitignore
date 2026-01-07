@@ -12,3 +12,4 @@ wheels/
 # Test Loggins
 
 game_state.jsonl
+game_events.json1

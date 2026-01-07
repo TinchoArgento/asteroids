@@ -1,9 +1,11 @@
 import pygame
+from circleshape import *
 from constants import *
-from logger import log_state
+from logger import *
 from player import *
 from asteroid import *
 from asteroidfield import *
+import sys
 
 def main():
     pygame.init()
@@ -28,6 +30,12 @@ def main():
         for objects in drawable:
             objects.draw(screen)
         updatable.update(dt)
+        for item in asteroids:
+            if item.collides_with(player):
+                log_event("player_hit")
+                print("Game over!")
+                sys.exit()
+
         pygame.display.flip()
         dt = clock.tick(60)/1000
         
